@@ -93,10 +93,10 @@ class Main extends React.Component {
 								<EnvBanner />
 								<Banner path="*">
 									<h2 className="text-center font-medium text-2xl">GIS systems maintenance</h2>
-									<p className="text-center text-xl mb-4">December 10, 2026</p>
+									<p className="text-center text-xl mb-4">December 10, 2026 (ongoing)</p>
 									<p className="text-center">
 										The City of Asheville is performing necessary maintenance on GIS systems. As a result, some
-										SimpliCity functionality may be temporarily unavailable.
+										SimpliCity functionality may be temporarily unavailable, including parts of search.
 									</p>
 								</Banner>
 

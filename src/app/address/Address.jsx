@@ -349,10 +349,7 @@ const Address = (props) => (
 										"No information available"
 									) : (
 										<div>
-											This address is in:
-											<p>
-												<i>{addressData.block_group_name}</i>
-											</p>
+											<p>Climate risks are evaluated by block groups.</p>
 											<Link
 												to={`/climate?id=${addressData.block_group}&fromAddress=${props.location.query.id}&search=${props.location.query.search}`}
 											>
@@ -372,6 +369,7 @@ const Address = (props) => (
 										"No information available"
 									) : (
 										<div>
+											<p>Displacement risks are evaluated by census tracts.</p>
 											<Link
 												to={`/displacement?id=${addressData.tract}&fromAddress=${props.location.query.id}&search=${props.location.query.search}`}
 											>

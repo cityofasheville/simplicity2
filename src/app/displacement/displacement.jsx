@@ -13,6 +13,7 @@ import PageHeader from "../../shared/PageHeader.jsx";
 import { getBoundsFromPolygonData, combinePolygonsFromNeighborhoodList } from "../../utilities/mapUtilities.js";
 import AD_MAP from "../../images/displacement/map.png";
 import IMG_CJI_STORYMAP from "../../images/climate/cji-storymap.jpg";
+import IMG_CITY_HALL_WINTER from "../../images/displacement/City-Hall-winter.jpg";
 import ClickableTile from "../../shared/ClickableTile.jsx";
 import Alert from "../../alert.jsx";
 import { displacementRiskText } from "./displacementRiskText.jsx";
@@ -233,7 +234,7 @@ const Displacement = (props) => {
 						url="https://avl.maps.arcgis.com/apps/mapviewer/index.html?webmap=c902acaee98c4296b76a29d717e11f00&center=-82.553179%2C35.580506&scale=72223.819286"
 					/>
 					<ClickableTile
-						image={IMG_CJI_STORYMAP}
+						image={IMG_CITY_HALL_WINTER}
 						text="Glossary"
 						url="https://docs.google.com/document/d/1aCw7lXtmBzbRM4sZP3yZpvy5u3SkforvjHBICUfTdp4/edit?tab=t.0#heading=h.vyaatqhy2mz0"
 					/>

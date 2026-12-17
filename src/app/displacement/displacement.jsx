@@ -188,6 +188,16 @@ const Displacement = (props) => {
 						{typologyHomeAndRent}
 					</span>
 				</h3>
+				<p className="mb-4">
+					Want to know more about how this score was calculated? Check out the{" "}
+					<a
+						href="https://docs.google.com/document/d/1aImQP6W0314yy-dn2UJ9Fa15oXp4okAWnhMMeWtJF_w/edit?tab=t.0"
+						target="_blank"
+					>
+						Displacement Risk Scoring Rubric
+					</a>
+					.
+				</p>
 				{indicators.map((indicator) => (
 					<div key={indicator.name} className="flex h-full mb-8">
 						<div className="flex align-middle border rounded shadow w-full">

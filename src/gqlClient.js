@@ -8,14 +8,16 @@ import { resolvers } from "./resolvers";
 import { defaultState } from "./defaultState";
 import { fragmentTypes } from "./fragmentTypes";
 
-let SERVER_URL = "https://data-api1.ashevillenc.gov/graphql";
+let SERVER_URL = "https://l2u8ixngtj.execute-api.us-east-1.amazonaws.com/graphql";
 
-if (process.env.REACT_APP_USE_DEV_API === true || process.env.REACT_APP_USE_DEV_API === "true") {
-	SERVER_URL = "https://dev-data-api2.ashevillenc.gov/graphql";
-}
-if (process.env.REACT_APP_USE_LOCAL_API === true || process.env.REACT_APP_USE_LOCAL_API === "true") {
-	SERVER_URL = "http://localhost:8080/graphql";
-}
+// let SERVER_URL = "https://data-api1.ashevillenc.gov/graphql";
+
+// if (process.env.REACT_APP_USE_DEV_API === true || process.env.REACT_APP_USE_DEV_API === "true") {
+// 	SERVER_URL = "https://dev-data-api2.ashevillenc.gov/graphql";
+// }
+// if (process.env.REACT_APP_USE_LOCAL_API === true || process.env.REACT_APP_USE_LOCAL_API === "true") {
+// 	SERVER_URL = "http://localhost:8080/graphql";
+// }
 
 const httpLink = createHttpLink({ uri: SERVER_URL, fetch });
 

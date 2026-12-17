@@ -11,7 +11,7 @@ import ButtonGroup from "../../shared/ButtonGroup.js";
 import LinkButton from "../../shared/LinkButton.js";
 import PageHeader from "../../shared/PageHeader.jsx";
 import RiskOverview from "./RiskOverview.jsx";
-import ClickableTile from "./ClickableTile.jsx";
+import ClickableTile from "../../shared/ClickableTile.jsx";
 import { getBoundsFromPolygonData, combinePolygonsFromNeighborhoodList } from "../../utilities/mapUtilities.js";
 import ICON_HEAT from "../../images/climate/heat.svg";
 import ICON_FLOOD from "../../images/climate/flood.svg";

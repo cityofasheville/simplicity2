@@ -77,6 +77,7 @@ import MiniSearch from "./app/mini_search/MiniSearch";
 // General
 import NotFound from "./shared/NotFound";
 import Disclaimer from "./app/Disclaimer";
+import Displacement from "./app/displacement/displacement";
 
 // Google Analytics
 // const ReactGA = require('react-ga');
@@ -99,15 +100,16 @@ if (window.location.href.indexOf("dashboards.ashevillenc.gov") > -1) {
 }
 
 export const ApiEnvironmentContext = React.createContext();
+let SERVER_URL = "https://l2u8ixngtj.execute-api.us-east-1.amazonaws.com/graphql";
 
-let SERVER_URL = "https://data-api1.ashevillenc.gov/graphql";
+// let SERVER_URL = "https://data-api1.ashevillenc.gov/graphql";
 
-if (process.env.REACT_APP_USE_DEV_API === true || process.env.REACT_APP_USE_DEV_API === "true") {
-	SERVER_URL = "https://dev-data-api2.ashevillenc.gov/graphql";
-}
-if (process.env.REACT_APP_USE_LOCAL_API === true || process.env.REACT_APP_USE_LOCAL_API === "true") {
-	SERVER_URL = "http://localhost:8080/graphql";
-}
+// if (process.env.REACT_APP_USE_DEV_API === true || process.env.REACT_APP_USE_DEV_API === "true") {
+// 	SERVER_URL = "https://dev-data-api2.ashevillenc.gov/graphql";
+// }
+// if (process.env.REACT_APP_USE_LOCAL_API === true || process.env.REACT_APP_USE_LOCAL_API === "true") {
+// 	SERVER_URL = "http://localhost:8080/graphql";
+// }
 
 const Routes = () => (
 	<ApolloProvider client={client}>
@@ -132,6 +134,8 @@ const Routes = () => (
 					<Route path="street" component={Street}></Route>
 					<Route path="neighborhood" component={Neighborhood}></Route>
 					<Route path="climate" component={Climate}></Route>
+					<Route path="displacement" component={Displacement}></Route>
+
 					<Route path="owner" component={Owner}></Route>
 					<Route path="dashboards" component={Topics} />
 					<Route path="capital_projects">

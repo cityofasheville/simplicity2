@@ -66,6 +66,7 @@ const GET_ADDRESSES = gql`
 			block_group
 			block_group_name
 			climate_justice_score
+			tract
 		}
 	}
 `;
@@ -356,6 +357,25 @@ const Address = (props) => (
 												to={`/climate?id=${addressData.block_group}&fromAddress=${props.location.query.id}&search=${props.location.query.search}`}
 											>
 												View Climate Risks and Actions for this Block Group
+											</Link>
+										</div>
+									)
+								}
+								hasLabel
+								icon={<Icon ariaHidden={true} path={IM_USERS} size={20} />}
+							/>
+							<DetailsFormGroup
+								label={content.displacement}
+								name="displacement"
+								value={
+									addressData.block_group === null ? (
+										"No information available"
+									) : (
+										<div>
+											<Link
+												to={`/displacement?id=${addressData.tract}&fromAddress=${props.location.query.id}&search=${props.location.query.search}`}
+											>
+												View Displacement Risks for this Census Tract
 											</Link>
 										</div>
 									)

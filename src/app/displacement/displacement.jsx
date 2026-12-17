@@ -135,6 +135,29 @@ const Displacement = (props) => {
 			</div>
 
 			<h2 className="text-4xl text-coa-blue-medium my-5">Displacement Risk Information for this Census Tract</h2>
+			<p>
+				Displacement: Under the City’s Missing Middle Housing Study (2023) gentrification-related displacement occurs
+				when residents can no longer afford to remain in their homes due to eviction or rising housing costs. Under the
+				City's Affordable Housing Plan (2024), displacement takes four official forms:
+			</p>
+			<ul className="list-disc ml-8 my-4 space-y-2">
+				<li>
+					<strong>Physical</strong> — residents cannot stay in their homes because a landlord chooses not to renew their
+					lease, evicts them, or a property is demolished.
+				</li>
+				<li>
+					<strong>Economic</strong> — residents are priced out of housing in their community, whether due to increases
+					in rents, property taxes, insurance costs, or otherwise.
+				</li>
+				<li>
+					<strong>Cultural/Social</strong> — residents feel they do not belong in their community. This happens as new
+					residents’ preferences are prioritized and businesses/institutions that once served legacy residents are also
+					priced out.
+				</li>
+				<li>
+					<strong>Environmental</strong> — housing is lost due to a natural disaster or climate-related issues.
+				</li>
+			</ul>
 			<p className="my-4">
 				Displacement Risk Typologies: The method used in the assessment tool to classify neighborhoods into specific
 				stages of gentrification (Susceptible, Early, Dynamic, Late, Continued Loss) based on the Lisa Bates methodology

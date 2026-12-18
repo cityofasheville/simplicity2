@@ -24,22 +24,51 @@ const scoreScale = [
 	{ value: "Early: Type 2", fillColor: "#f1744b", scoreColor: "black" },
 	{ value: "Dynamic", fillColor: "#985485", scoreColor: "white" },
 	{ value: "Late: Type 2", fillColor: "#5f8cd0", scoreColor: "black" },
+	{ value: "Late: Type 2", fillColor: "#5f8cd0", scoreColor: "black" },
+	{ value: "Late: Type 1", fillColor: "#a4c4f5", scoreColor: "black" },
 	{ value: "Continued Loss", fillColor: "#5d4196", scoreColor: "white" },
 	// { value: "Low Risk", fillColor: "#f6efef", scoreColor: "black" },
 	{ value: "Low Risk", fillColor: "#78ab84", scoreColor: "black" },
 ];
 
-// import {
-// 	floodRiskOverview,
-// 	landslideRiskOverview,
-// 	heatRiskOverview,
-// 	wildfireRiskOverview,
-// 	highRiskIntro,
-// 	mediumRiskIntro,
-// 	lowRiskIntro,
-// 	blockgroupscoreMethodologyNote,
-// 	riskMitigationSteps,
-// } from "./climateRiskText.jsx";
+// Keyed by the typology value returned from the API (same keys as scoreScale)
+const typologyDescriptions = {
+	Susceptible: {
+		label: "Susceptible",
+		description:
+			"Neighborhoods that meet the threshold for high neighborhood vulnerability but have not yet experienced severe market pressure or significant demographic change. These tracts are at risk if market conditions shift.",
+	},
+	"Early: Type 1": {
+		label: "Early / Type 1",
+		description:
+			"Vulnerable neighborhoods experiencing rapid housing market appreciation (accelerating values) but lacking significant demographic change. Displacement risk is emerging.",
+	},
+	"Early: Type 2": {
+		label: "Early / Type 2",
+		description:
+			"Vulnerable neighborhoods where housing costs are beginning to increase (adjacent) and noticeable demographic change is occurring, often signaling the onset of active displacement.",
+	},
+	Dynamic: {
+		label: "Dynamic",
+		description:
+			"Highly vulnerable neighborhoods experiencing both accelerating housing market pressure and significant demographic change (influx of higher-income or more educated residents). The gentrification process is actively underway, and displacement is highly likely.",
+	},
+	"Late: Type 1": {
+		label: "Late / Type 1",
+		description:
+			"Neighborhoods that remain vulnerable, have experienced high demographic change, and where the housing market has fully appreciated. These areas are in the later stages of gentrification.",
+	},
+	"Late: Type 2": {
+		label: "Late / Type 2",
+		description:
+			"Neighborhoods that are no longer classified as highly vulnerable (due to past displacement of lower-income residents), but are still experiencing rapid market acceleration and demographic shifts.",
+	},
+	"Continued Loss": {
+		label: "Continued Loss",
+		description:
+			"Neighborhoods that are no longer vulnerable (indicating displacement has largely concluded), have undergone significant demographic change, and maintain high, appreciated housing values.",
+	},
+};
 
 const formatPercent = (value) => {
 	const numericValue = Number(value);
@@ -76,19 +105,6 @@ const Displacement = (props) => {
 	}));
 	const typologyHome = props.data.displacement[0].typology_using_home_value_only;
 	const typologyHomeAndRent = props.data.displacement[0].typology_using_home_value_and_rent;
-	// const landslideCount = props.data.climate[0].all_assets_landslide_vr_count;
-	// const heatScore = props.data.climate[0].heat_score;
-	// const HVI = props.data.climate[0].hvi_level;
-	// const treeLevel = props.data.climate[0].tree_level;
-	// const treeCanopyPercent = formatPercent(props.data.climate[0].tcc);
-	// const CDCScore = props.data.climate[0].cdc_score;
-	// const svi = formatPercent(props.data.climate[0].svi);
-	// const bipocPercent = formatPercent(props.data.climate[0].bipoc);
-
-	// const heatIndex = 1;
-	// const floodScore = 4;
-	// const landslideScore = 5;
-	// const wildfireScore = 3;
 
 	const getScoreColors = (value) => {
 		const match = scoreScale.find((item) => item.value === value);
@@ -97,18 +113,30 @@ const Displacement = (props) => {
 	};
 
 	const { fillColor, scoreColor, value } = getScoreColors(typologyHomeAndRent);
+	const typologyDescription = typologyDescriptions[typologyHomeAndRent];
 
 	return (
 		<div>
 			<PageHeader
 				className="flex"
 				h1={`Displacement Risk: ${props.data.displacement[0].name}`}
-				dataType="Census Block Group in Buncombe County, North Carolina"
+				dataType={
+					neighborhoodAnchor && String(neighborhoodAnchor).trim()
+						? `This census tract contains area from the following neighborhoods: ` + neighborhoodAnchor
+						: undefined
+				}
 				// h2={"About this Block Group"}
 				icon={<Icon ariaHidden={true} path={IM_USERS} size={50} />}
-				externalLink="https://docs.google.com/document/d/1aCw7lXtmBzbRM4sZP3yZpvy5u3SkforvjHBICUfTdp4/edit?tab=t.0#heading=h.vyaatqhy2mz0"
-				externalLinkText="Glossary of Terms"
 			>
+				<a
+					href="#displacement-overview"
+					onClick={(e) => {
+						e.preventDefault();
+						document.getElementById("displacement-overview")?.scrollIntoView({ behavior: "smooth" });
+					}}
+				>
+					What is displacement?
+				</a>
 				<Link
 					to={{
 						pathname: "/address",
@@ -120,7 +148,6 @@ const Displacement = (props) => {
 					Back to address
 				</Link>
 			</PageHeader>
-
 			<div className="w-ful h-[300px] my-2">
 				<Map
 					drawPolygon
@@ -133,95 +160,49 @@ const Displacement = (props) => {
 					fillOpacity={0.5}
 				/>
 			</div>
-
-			<h2 className="text-4xl text-coa-blue-medium my-5">Displacement Risk Information for this Census Tract</h2>
-			<p>
-				Displacement: Under the City’s Missing Middle Housing Study (2023) gentrification-related displacement occurs
-				when residents can no longer afford to remain in their homes due to eviction or rising housing costs. Under the
-				City's Affordable Housing Plan (2024), displacement takes four official forms:
-			</p>
-			<ul className="list-disc ml-8 my-4 space-y-2">
-				<li>
-					<strong>Physical</strong> — residents cannot stay in their homes because a landlord chooses not to renew their
-					lease, evicts them, or a property is demolished.
-				</li>
-				<li>
-					<strong>Economic</strong> — residents are priced out of housing in their community, whether due to increases
-					in rents, property taxes, insurance costs, or otherwise.
-				</li>
-				<li>
-					<strong>Cultural/Social</strong> — residents feel they do not belong in their community. This happens as new
-					residents’ preferences are prioritized and businesses/institutions that once served legacy residents are also
-					priced out.
-				</li>
-				<li>
-					<strong>Environmental</strong> — housing is lost due to a natural disaster or climate-related issues.
-				</li>
-			</ul>
+			<h2 className="text-3xl text-coa-blue-medium my-5">
+				Displacement Risk:{" "}
+				<span
+					className="font-semibold px-3 "
+					style={{
+						backgroundColor: fillColor,
+						color: scoreColor,
+					}}
+				>
+					{typologyHomeAndRent}
+				</span>
+			</h2>
 			<p className="my-4">
 				Displacement Risk Typologies: The method used in the assessment tool to classify neighborhoods into specific
 				stages of gentrification (Susceptible, Early, Dynamic, Late, Continued Loss) based on the Lisa Bates methodology
 				using a combination of neighborhood vulnerability, market pressure, and demographic change.
 			</p>
-			<ul className="list-disc ml-8 my-4 space-y-2">
-				<li>
-					<strong>Susceptible:</strong> Neighborhoods that meet the threshold for high neighborhood vulnerability but
-					have not yet experienced severe market pressure or significant demographic change. These tracts are at risk if
-					market conditions shift.
-				</li>
-				<li>
-					<strong>Early / Type 1:</strong> Vulnerable neighborhoods experiencing rapid housing market appreciation
-					(accelerating values) but lacking significant demographic change. Displacement risk is emerging.
-				</li>
-				<li>
-					<strong>Early / Type 2:</strong> Vulnerable neighborhoods where housing costs are beginning to increase
-					(adjacent) and noticeable demographic change is occurring, often signaling the onset of active displacement.
-				</li>
-				<li>
-					<strong>Dynamic:</strong> Highly vulnerable neighborhoods experiencing both accelerating housing market
-					pressure and significant demographic change (influx of higher-income or more educated residents). The
-					gentrification process is actively underway, and displacement is highly likely.
-				</li>
-				<li>
-					<strong>Late / Type 1:</strong> Neighborhoods that remain vulnerable, have experienced high demographic
-					change, and where the housing market has fully appreciated. These areas are in the later stages of
-					gentrification.
-				</li>
-				<li>
-					<strong>Late / Type 2:</strong> Neighborhoods that are no longer classified as highly vulnerable (due to past
-					displacement of lower-income residents), but are still experiencing rapid market acceleration and demographic
-					shifts.
-				</li>
-				<li>
-					<strong>Continued Loss:</strong> Neighborhoods that are no longer vulnerable (indicating displacement has
-					largely concluded), have undergone significant demographic change, and maintain high, appreciated housing
-					values.
-				</li>
-			</ul>
-
-			<div>
-				<h3 className="text-3xl text-coa-blue-medium my-5">
-					Displacement Risk:{" "}
-					<span
-						className="font-semibold px-3 "
-						style={{
-							backgroundColor: fillColor,
-							color: scoreColor,
-						}}
-					>
-						{typologyHomeAndRent}
-					</span>
-				</h3>
-				<p className="mb-4">
-					Want to know more about how this score was calculated? Check out the{" "}
-					<a
-						href="https://docs.google.com/document/d/1aImQP6W0314yy-dn2UJ9Fa15oXp4okAWnhMMeWtJF_w/edit?tab=t.0"
-						target="_blank"
-					>
-						Displacement Risk Scoring Rubric
-					</a>
-					.
+			{typologyDescription && (
+				<p className="my-4">
+					<strong>{typologyDescription.label}:</strong> {typologyDescription.description}
 				</p>
+			)}{" "}
+			<p className="my-4">
+				Want to learn more about displacement typologies? Check out the{" "}
+				<a
+					href="https://docs.google.com/document/d/1aCw7lXtmBzbRM4sZP3yZpvy5u3SkforvjHBICUfTdp4/edit?tab=t.0#heading=h.vyaatqhy2mz0"
+					target="_blank"
+				>
+					Displacement Glossary
+				</a>
+				.
+			</p>
+			<p className="my-4">
+				Want to know more about how this score was calculated? Check out the{" "}
+				<a
+					href="https://docs.google.com/document/d/1aImQP6W0314yy-dn2UJ9Fa15oXp4okAWnhMMeWtJF_w/edit?tab=t.0"
+					target="_blank"
+				>
+					Displacement Risk Scoring Rubric
+				</a>
+				.
+			</p>
+			<div>
 				{indicators.map((indicator) => (
 					<div key={indicator.name} className="flex h-full mb-8">
 						<div className="flex align-middle border rounded shadow w-full">
@@ -236,19 +217,36 @@ const Displacement = (props) => {
 					</div>
 				))}
 			</div>
+			<div>
+				<h3 id="displacement-overview" className="text-3xl text-coa-blue-medium my-5">
+					Displacement Overview
+				</h3>
+				<p>
+					Displacement: Under the City’s Missing Middle Housing Study (2023) gentrification-related displacement occurs
+					when residents can no longer afford to remain in their homes due to eviction or rising housing costs. Under
+					the City's Affordable Housing Plan (2024), displacement takes four official forms:
+				</p>
+				<ul className="list-disc ml-8 my-4 space-y-2">
+					<li>
+						<strong>Physical</strong> — residents cannot stay in their homes because a landlord chooses not to renew
+						their lease, evicts them, or a property is demolished.
+					</li>
+					<li>
+						<strong>Economic</strong> — residents are priced out of housing in their community, whether due to increases
+						in rents, property taxes, insurance costs, or otherwise.
+					</li>
+					<li>
+						<strong>Cultural/Social</strong> — residents feel they do not belong in their community. This happens as new
+						residents’ preferences are prioritized and businesses/institutions that once served legacy residents are
+						also priced out.
+					</li>
+					<li>
+						<strong>Environmental</strong> — housing is lost due to a natural disaster or climate-related issues.
+					</li>
+				</ul>
+			</div>
 			<aside id="Climate Data" className="p-4 border border-gray-200 rounded bg-gray-100 my-10">
 				<h3 className="text-3xl text-coa-blue-medium my-5">Displacement Risk Resources</h3>
-				{/* <p className="my-5">
-					Our neighborhood, household, and personal risk is defined not only by extreme weather, but also by health,
-					age, community and historical factors. To better understand how climate events affect different Asheville
-					communities, the{" "}
-					<a href="https:avl.maps.arcgis.com/apps/instant/lookup/index.html?appid=10e2c4ae45614b92ad4efaa61342b249%2F">
-						Community Climate Vulnerability Map
-					</a>{" "}
-					visualizes the climate risks outlined above alongside additional factors that can intensify impact and
-					influence a community's ability to bounce back after disruption. Here are additional resources to better
-					understand Displacement Risk in our community.
-				</p> */}
 
 				<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 					<ClickableTile
